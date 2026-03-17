@@ -3,6 +3,7 @@ import networkx as nx
 import numpy as np
 from scipy.spatial import cKDTree
 from math import radians, cos, sin, asin, sqrt
+from tqdm import tqdm
 
 def haversine(lon1, lat1, lon2, lat2):
     lon1, lat1, lon2, lat2 = map(radians, [lon1, lat1, lon2, lat2])
@@ -25,7 +26,7 @@ def add_walk_transfers():
     coords = []
     valid_indices = []
     
-    for i, n in enumerate(nodes):
+    for i, n in enumerate(tqdm(nodes, desc="Extracting coordinates")):
         lat, lon = n[1].get('lat', 0), n[1].get('lon', 0)
         # Check validity loosely (NEC is roughly lat 38-43, lon -78 to -70)
         if 35 <= lat <= 45 and -80 <= lon <= -68:
@@ -46,7 +47,7 @@ def add_walk_transfers():
     pairs = tree.query_pairs(0.005)
     
     transfer_edges = 0
-    for i, j in pairs:
+    for i, j in tqdm(pairs, desc="Calculating and adding transfer edges"):
         u = node_ids[valid_indices[i]]
         v = node_ids[valid_indices[j]]
         u_feed = nodes[valid_indices[i]][1].get('feed')

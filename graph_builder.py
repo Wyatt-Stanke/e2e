@@ -4,6 +4,7 @@ import zipfile
 import pandas as pd
 import networkx as nx
 import pickle
+from tqdm import tqdm
 
 def build_transit_graph():
     data_dir = "/workspaces/e2e/data"
@@ -11,9 +12,8 @@ def build_transit_graph():
     
     G = nx.DiGraph()
     
-    for i, z in enumerate(zips):
+    for i, z in enumerate(tqdm(zips, desc="Processing GTFS Zips")):
         feed_id = os.path.basename(z).replace('.zip', '')
-        print(f"[{i+1}/{len(zips)}] Processing {feed_id}...")
         
         try:
             with zipfile.ZipFile(z) as archive:

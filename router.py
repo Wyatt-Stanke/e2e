@@ -5,6 +5,7 @@ import numpy as np
 import heapq
 import time
 from math import radians, cos, sin, asin, sqrt
+from tqdm import tqdm
 
 ox.settings.log_console = False
 ox.settings.use_cache = True
@@ -115,7 +116,7 @@ def active_set_dijkstra():
     print(f"End: {end_node} ({G.nodes[end_node]['name']})")
     
     # Initialize basic distances
-    for u, v, d in G.edges(data=True):
+    for u, v, d in tqdm(G.edges(data=True), desc="Initializing base geographic distances"):
         if 'evaluated_weight' not in d:
             n1 = G.nodes[u]
             n2 = G.nodes[v]
@@ -148,9 +149,7 @@ def active_set_dijkstra():
             
         print(f"Path has {len(path)} nodes. Evaluating {len(unassessed_edges)} unassessed edges...")
         
-        for idx, (u, v) in enumerate(unassessed_edges):
-            if idx > 0 and idx % 2 == 0:
-                print(f"Evaluated {idx}/{len(unassessed_edges)} edges...")
+        for u, v in tqdm(unassessed_edges, desc="Evaluating unassessed edges"):
             n1, n2 = G.nodes[u], G.nodes[v]
             penalty = evaluate_edge_locality(n1['lat'], n1['lon'], n2['lat'], n2['lon'])
             G[u][v]['evaluated_weight'] = penalty

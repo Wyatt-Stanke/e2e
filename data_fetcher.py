@@ -2,6 +2,7 @@ import os
 import requests
 from dotenv import load_dotenv
 import concurrent.futures
+from tqdm import tqdm
 
 load_dotenv()
 API_KEY = os.getenv("FIREBASE_API_KEY")
@@ -80,7 +81,7 @@ def main():
     feeds = get_target_feeds()
     print(f"Downloading {len(feeds)} feeds...")
     with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
-        executor.map(download_feed, feeds)
+        list(tqdm(executor.map(download_feed, feeds), total=len(feeds), desc="Downloading GTFS Zip feeds"))
     print("Done downloading!")
 
 if __name__ == "__main__":
