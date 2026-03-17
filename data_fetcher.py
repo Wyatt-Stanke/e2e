@@ -96,6 +96,7 @@ def download_feed(feed):
     try:
         r = requests.get(url, timeout=30)
         r.raise_for_status()
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "wb") as f_out:
             f_out.write(r.content)
         # print(f"Downloaded {feed_id}")
