@@ -9,6 +9,7 @@ from tqdm import tqdm
 
 ox.settings.log_console = False
 ox.settings.use_cache = True
+ox.settings.overpass_endpoint = "http://localhost:12345/api/interpreter"
 
 
 def haversine(lon1, lat1, lon2, lat2):

@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  overpass:
+    image: wiktorn/overpass-api
+    container_name: local_overpass
+    environment:
+      - OVERPASS_MODE=init
+      # Overpass API will download this directly if we use the URL, 
+      # but we can point it to a local file using a volume if preferred.
+      # Because downloading through Geofabrik might be slow in the container, 
+      # we can use the pre-downloaded file by placing it in the /pbf volume.
+      - OVERPASS_PLANET_URL=https://download.geofabrik.de/north-america/us-northeast-latest.osm.pbf
+      - OVERPASS_DIFF_URL=https://download.geofabrik.de/north-america/us-northeast-updates/
+      - OVERPASS_RULES_LOAD=10
+    ports:
+      - "12345:80"
+    volumes:
+      - overpass_data:/db
+
+volumes:
+  overpass_data:
