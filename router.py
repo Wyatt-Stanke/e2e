@@ -171,9 +171,9 @@ def active_set_dijkstra():
             total_dist_km += d
             is_tx = G[u][v].get('is_transfer', False)
             if is_tx:
-                print(f"WALK {d*1000:.0f}m to {n2['name']} [{n2['feed']}]")
+                print(f"- WALK {d * 3280.84:.0f}ft to {n2['name']} ({n2['feed']})")
             else:
-                pass # print(f"RIDE to {n2['name']} [{n2['feed']}]")
+                print(f"- RIDE {d * 0.621371:.2f}mi to {n2['name']} ({n2['feed']})")
                 
         print(f"\nTotal physical distance sequence bounded: ~{total_dist_km:.2f} km")
         print(f"Final Path nodes saved to /workspaces/e2e/final_path.pkl")
