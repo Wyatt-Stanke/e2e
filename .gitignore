@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+venv/
+
+# Environment variables
+.env
+
+# Data and cached generated files
+data/
+cache/
+*.pkl
+*.log
+data/
